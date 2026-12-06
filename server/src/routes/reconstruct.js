@@ -218,4 +218,18 @@ router.get('/api/reconstruct/:id', async (req, res) => {
   return res.status(200).json(doc.toJSON())
 })
 
+router.get('/api/reconstruct/:id/image', async (req, res) => {
+  const doc = await Reconstruction.findById(req.params.id).catch(() => null)
+  const file = doc?.input?.storage_path
+  if (!file) {
+    return res.status(404).json(errorPayload('not_found', 'image not found'))
+  }
+  res.type(doc.input.content_type || 'application/octet-stream')
+  return res.sendFile(path.resolve(file), (err) => {
+    if (err && !res.headersSent) {
+      res.status(404).json(errorPayload('not_found', 'image not found'))
+    }
+  })
+})
+
 export default router
