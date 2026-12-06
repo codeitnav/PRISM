@@ -2,10 +2,10 @@ import { INDEX_SIZE } from '../lib/sample.js'
 import { ImageIcon, LayersIcon, SearchIcon, VectorIcon } from './Icons.jsx'
 
 const STAGES = [
-  { Icon: ImageIcon, title: 'IMAGE INPUT', text: 'Uploaded visual content.' },
-  { Icon: VectorIcon, title: 'EMBEDDING', text: 'CLIP semantic representation.' },
-  { Icon: SearchIcon, title: 'RETRIEVAL', text: 'Nearest prompt neighbours from DiffusionDB.' },
-  { Icon: LayersIcon, title: 'RECONSTRUCTION', text: 'Structured prompt generation.' },
+  { Icon: ImageIcon, title: 'YOUR IMAGE', text: 'You upload an AI-generated image.' },
+  { Icon: VectorIcon, title: 'VISUAL ANALYSIS', text: 'Key visual features are read from your image.' },
+  { Icon: SearchIcon, title: 'MATCHING', text: 'Similar prompts are found in a reference collection.' },
+  { Icon: LayersIcon, title: 'RECONSTRUCTION', text: 'A structured prompt is written for you.' },
 ]
 
 export default function PipelinePanel() {
@@ -32,7 +32,7 @@ export default function PipelinePanel() {
         ))}
       </ol>
       <footer className="pipeline__foot">
-        <span className="mono-sm">{INDEX_SIZE.toLocaleString('en-US')} INDEXED IMAGE-PROMPT PAIRS</span>
+        <span className="mono-sm">{INDEX_SIZE.toLocaleString('en-US')} REFERENCE PROMPTS</span>
       </footer>
     </aside>
   )

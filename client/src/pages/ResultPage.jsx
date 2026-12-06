@@ -9,8 +9,7 @@ import ImagePreview from '../components/ImagePreview.jsx'
 import PromptCard from '../components/PromptCard.jsx'
 import SimilarityGraph from '../components/SimilarityGraph.jsx'
 import StatusBanner from '../components/StatusBanner.jsx'
-import TimingDetails from '../components/TimingDetails.jsx'
-import { formatMs, modeLabel, pct } from '../lib/format.js'
+import { formatMs, pct } from '../lib/format.js'
 
 function useResult(id) {
   const [state, setState] = useState({ status: 'loading', data: null, error: null })
@@ -48,7 +47,7 @@ function CopyLink() {
   )
 }
 
-export default function ResultPage({ id, mode }) {
+export default function ResultPage({ id }) {
   const [{ status, data, error }, retry] = useResult(id)
   const [selectedId, setSelectedId] = useState(null)
   const [scrollKey, setScrollKey] = useState(0)
@@ -102,7 +101,6 @@ export default function ResultPage({ id, mode }) {
   const failed = data.status === 'failed'
   const top = candidates[0]
   const hasGraph = data.graph && data.graph.nodes?.length > 1
-  const label = modeLabel(mode)
 
   return (
     <main className="page">
@@ -111,21 +109,9 @@ export default function ResultPage({ id, mode }) {
           <span className="label eyebrow">PRISM / ANALYSIS REPORT</span>
           <h1 className="result-head__title">{failed ? 'Analysis failed.' : degraded ? 'Your image, partly decoded.' : 'Your image, decoded.'}</h1>
           <dl className="meta">
-            <div className="meta__item meta__item--id">
-              <dt className="label">ID</dt>
-              <dd className="mono-sm" title={data.id}>
-                {data.id}
-              </dd>
-            </div>
-            {label && (
-              <div className="meta__item">
-                <dt className="label">MODE</dt>
-                <dd className="mono-sm">{label.replace(' MODE', '')}</dd>
-              </div>
-            )}
             {Number.isFinite(data.timings?.total_ms) && (
               <div className="meta__item">
-                <dt className="label">TOTAL TIME</dt>
+                <dt className="label">ANALYSED IN</dt>
                 <dd className="mono-sm">{formatMs(data.timings.total_ms)}</dd>
               </div>
             )}
@@ -133,7 +119,7 @@ export default function ResultPage({ id, mode }) {
               <dt className="label">STATUS</dt>
               <dd className="mono-sm status">
                 <span className={`dot ${degraded ? 'is-warn' : 'is-on'}`} />
-                {degraded ? 'DEGRADED' : 'COMPLETED'}
+                {degraded ? 'PARTIAL' : 'COMPLETE'}
               </dd>
             </div>
           </dl>
@@ -148,9 +134,9 @@ export default function ResultPage({ id, mode }) {
 
       {degraded && (
         <StatusBanner variant="warning">
-          {failed && data.error
-            ? data.error
-            : 'Partial result: model analysis unavailable, showing nearest matches.'}
+          {failed
+            ? 'We could not analyse this image. Please try again.'
+            : 'Partial result: we could not fully analyse this image, but here are the closest matches.'}
         </StatusBanner>
       )}
 
@@ -163,15 +149,14 @@ export default function ResultPage({ id, mode }) {
           {!degraded && confidence && <ConfidenceMeter confidence={confidence} />}
           {degraded && top && (
             <section className="card rise-in">
-              <h2 className="label">CLOSEST RETRIEVED PROMPT</h2>
+              <h2 className="label">CLOSEST MATCHING PROMPT</h2>
               <p className="muted degraded-note">
-                Nearest matches are available, but full model analysis could not be completed for this image.
+                We found similar prompts, but could not complete a full analysis of this image.
               </p>
-              <p className="prompt-card__subject">{top.prompt}</p>
+              <p className="prompt-card__full">{top.prompt}</p>
               <span className="mono-sm">SIMILARITY {pct(top.similarity)}</span>
             </section>
           )}
-          <TimingDetails timings={data.timings} />
         </div>
       </div>
 
@@ -182,7 +167,7 @@ export default function ResultPage({ id, mode }) {
               <div>
                 <span className="label">02 / CANDIDATES</span>
                 <h2 id="explore-heading">Similar prompts</h2>
-                <p className="muted">Explore the closest prompt matches retrieved from the DiffusionDB dataset.</p>
+                <p className="muted">Explore the prompts most similar to your image.</p>
               </div>
               <span className="mono-sm count">{candidates.length} MATCHES</span>
             </header>
@@ -195,7 +180,7 @@ export default function ResultPage({ id, mode }) {
                 <div>
                   <span className="label">03 / SIMILARITY MAP</span>
                   <h2>Prompt similarity map</h2>
-                  <p className="muted">Explore relationships between the retrieved prompt candidates.</p>
+                  <p className="muted">Explore how the similar prompts relate to your image and to each other.</p>
                 </div>
               </header>
               <SimilarityGraph graph={data.graph} selectedId={selectedId} onSelect={select} />

@@ -142,7 +142,7 @@ export default function SimilarityGraph({ graph, selectedId, onSelect }) {
                 <circle r={r} className="gnode__dot" />
                 {isInput && (
                   <text y={-(r + 10 / Math.sqrt(view.k))} className="gnode__label" fontSize={11 / Math.sqrt(view.k)}>
-                    INPUT
+                    YOUR IMAGE
                   </text>
                 )}
               </g>
@@ -166,21 +166,20 @@ export default function SimilarityGraph({ graph, selectedId, onSelect }) {
       <div className="graph__legend">
         <span>
           <i className="swatch swatch--input" />
-          <span className="label">INPUT</span>
+          <span className="label">YOUR IMAGE</span>
         </span>
         <span>
           <i className="swatch" />
-          <span className="label">CANDIDATE</span>
+          <span className="label">SIMILAR PROMPT</span>
         </span>
-        <span className="label">DISTANCE FROM INPUT = 1 − SIMILARITY</span>
+        <span className="label">CLOSER = MORE SIMILAR</span>
       </div>
 
       {hover && (
         <div className="graph__tip" style={{ left: hover.x, top: hover.y }} role="tooltip">
-          <span className="label">{hover.node.type === 'input' ? 'INPUT IMAGE' : `CANDIDATE · ${hover.node.id}`}</span>
+          <span className="label">{hover.node.type === 'input' ? 'INPUT IMAGE' : 'SIMILAR PROMPT'}</span>
           {hover.node.type !== 'input' && <p>{hover.node.prompt || hover.node.label}</p>}
           {w != null && <span className="mono-sm">SIMILARITY {pct(w)}</span>}
-          {hover.node.style_cluster && <span className="mono-sm">CLUSTER {hover.node.style_cluster}</span>}
         </div>
       )}
     </div>

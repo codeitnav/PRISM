@@ -30,10 +30,6 @@ export default function CandidateList({ candidates, selectedId, scrollKey, onSel
               <span className="mono-sm candidate__rank">{String(i + 1).padStart(2, '0')}</span>
               <span className="candidate__main">
                 <span className="candidate__prompt">{c.prompt}</span>
-                <span className="candidate__meta">
-                  <span className="label">SOURCE</span>
-                  <span className="mono-sm">{c.source}</span>
-                </span>
               </span>
               <span className="candidate__sim">
                 <span className="label">SIMILARITY</span>

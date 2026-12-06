@@ -49,5 +49,3 @@ export function reconstruct(file, signal) {
 
 export const getReconstruction = (id, signal) =>
   request(`/api/reconstruct/${encodeURIComponent(id)}`, { signal })
-
-export const getStatus = (signal) => request('/api/status', { signal })

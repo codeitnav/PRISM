@@ -26,6 +26,7 @@ export default function PromptCard({ fields }) {
     timer.current = setTimeout(() => setCopied(false), 1800)
   }
 
+  const fullPrompt = buildPrompt({ ...fields, negative_constraints: [] })
   const present = FIELDS.filter(([key]) => fields[key])
   const modifiers = (fields.modifiers || []).filter(Boolean)
   const negatives = (fields.negative_constraints || []).filter(Boolean)
@@ -35,10 +36,14 @@ export default function PromptCard({ fields }) {
       <h2 id="prompt-heading" className="label">
         RECONSTRUCTED PROMPT
       </h2>
-      <p className="prompt-card__subject">{fields.subject}</p>
+      <p className="prompt-card__full">{fullPrompt}</p>
+      <p className="mono-sm prompt-card__hint">ASSEMBLED FROM THE FIELDS BELOW · THIS IS WHAT GETS COPIED</p>
 
-      {(present.length > 0 || modifiers.length > 0) && (
-        <dl className="fields">
+      <dl className="fields">
+        <div className="fields__row">
+          <dt className="label">SUBJECT</dt>
+          <dd>{fields.subject}</dd>
+        </div>
           {present.map(([key, label]) => (
             <div key={key} className="fields__row">
               <dt className="label">{label}</dt>
@@ -59,8 +64,7 @@ export default function PromptCard({ fields }) {
               </dd>
             </div>
           )}
-        </dl>
-      )}
+      </dl>
 
       {negatives.length > 0 && (
         <div className="negatives">

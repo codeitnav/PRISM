@@ -1,3 +1,4 @@
+import { buildPrompt } from '../lib/format.js'
 import { SAMPLE } from '../lib/sample.js'
 import { ArrowIcon } from './Icons.jsx'
 
@@ -7,21 +8,25 @@ export default function Showcase() {
     <section className="showcase" aria-label="Example reconstruction">
       <header className="showcase__head">
         <span className="label">EXAMPLE / IMAGE → PROMPT</span>
-        <p className="muted">A DiffusionDB sample and the structure PRISM extracts from its prompt.</p>
+        <p className="muted">An example of the structured prompt PRISM produces.</p>
       </header>
       <div className="showcase__body">
         <figure className="showcase__image">
           <img src={SAMPLE.image} alt="Sample AI-generated anime illustration of a rural Japanese home" loading="lazy" />
-          <figcaption className="mono-sm">DIFFUSIONDB #{SAMPLE.id}</figcaption>
+          <figcaption className="mono-sm">EXAMPLE IMAGE</figcaption>
         </figure>
         <div className="showcase__link" aria-hidden="true">
           <i />
           <ArrowIcon />
         </div>
         <div className="showcase__prompt">
-          <span className="label">RECONSTRUCTED PROMPT</span>
-          <p className="showcase__subject">{f.subject}</p>
+          <span className="label">PROMPT</span>
+          <p className="showcase__subject">{buildPrompt(f)}</p>
           <dl className="fields fields--compact">
+            <div className="fields__row">
+              <dt className="label">SUBJECT</dt>
+              <dd>{f.subject}</dd>
+            </div>
             <div className="fields__row">
               <dt className="label">STYLE</dt>
               <dd>{f.style}</dd>

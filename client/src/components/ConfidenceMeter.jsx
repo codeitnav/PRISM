@@ -1,23 +1,22 @@
 import { useEffect, useState } from 'react'
 
-import { pct } from '../lib/format.js'
 import Collapse from './Collapse.jsx'
 
 const COMPONENTS = [
   {
     key: 'cos_sim',
-    title: 'CLIP Similarity',
-    desc: 'Measures the similarity between the image embedding and the reconstructed text representation.',
+    title: 'Visual match',
+    desc: 'How well the reconstructed prompt describes what is in your image.',
   },
   {
     key: 'retrieval_margin',
-    title: 'Retrieval Margin',
-    desc: 'Measures the separation between the strongest retrieval match and competing matches.',
+    title: 'Match clarity',
+    desc: 'How clearly the best reference match stands out from the others.',
   },
   {
     key: 'component_agreement',
-    title: 'Component Agreement',
-    desc: 'Measures how consistently the retrieved neighbours support the reconstructed components.',
+    title: 'Agreement with similar prompts',
+    desc: 'How consistently similar prompts support the style, medium and details above.',
   },
 ]
 
@@ -51,14 +50,13 @@ export default function ConfidenceMeter({ confidence }) {
   const score = clamp(Number(confidence.score) || 0)
   const t = tone(score)
   const comps = confidence.components || {}
-  const w = confidence.weights
 
   return (
     <section className="card confidence rise-in" aria-labelledby="confidence-heading">
       <header className="card__head confidence__head">
         <div>
           <h2 id="confidence-heading">Reconstruction confidence</h2>
-          <span className="label">HEURISTIC SCORE</span>
+          <span className="label">ESTIMATED SCORE</span>
         </div>
         <p className={`confidence__score confidence__score--${t}`}>{Math.round(score * 100)}%</p>
       </header>
@@ -67,8 +65,7 @@ export default function ConfidenceMeter({ confidence }) {
         <Bar value={score} tone={t} />
       </div>
       <p className="muted confidence__note">
-        This score is a heuristic estimate based on image-text similarity, retrieval separation, and agreement between
-        retrieved candidates.
+        An estimate of how well this reconstruction fits your image and similar prompts. It is a guide, not a guarantee.
       </p>
 
       <Collapse title="View confidence breakdown">
@@ -84,16 +81,10 @@ export default function ConfidenceMeter({ confidence }) {
                 </div>
                 <Bar value={has ? v : 0} />
                 <p className="muted">{desc}</p>
-                <span className="label">{key}</span>
               </li>
             )
           })}
         </ul>
-        {w && (
-          <p className="mono-sm breakdown__weights">
-            WEIGHTS · CLIP {pct(w.alpha, 0)} · MARGIN {pct(w.beta, 0)} · AGREEMENT {pct(w.gamma, 0)}
-          </p>
-        )}
       </Collapse>
     </section>
   )

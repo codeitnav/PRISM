@@ -1,4 +1,4 @@
-// Real DiffusionDB entry #000000 (CC0); fields parsed from its prompt by ml/app/weak_label.py
+// Public-domain sample (DiffusionDB #000000); fields parsed from its prompt
 export const SAMPLE = {
   id: '000000',
   image: '/sample.jpg',

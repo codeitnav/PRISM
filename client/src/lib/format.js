@@ -32,9 +32,3 @@ export function buildPrompt(fields) {
   const negatives = (fields.negative_constraints || []).filter(Boolean)
   return negatives.length ? `${main}\nNegative prompt: ${negatives.join(', ')}` : main
 }
-
-export function modeLabel(mode) {
-  if (mode === 'fast') return 'FAST MODE'
-  if (mode === 'lora') return 'LoRA MODE'
-  return null
-}

@@ -9,7 +9,7 @@ import PipelinePanel from '../components/PipelinePanel.jsx'
 import Showcase from '../components/Showcase.jsx'
 import { navigate } from '../router.js'
 
-export default function UploadPage({ mode }) {
+export default function UploadPage() {
   const [file, setFile] = useState(null)
   const [phase, setPhase] = useState('idle')
   const [error, setError] = useState(null)
@@ -57,7 +57,7 @@ export default function UploadPage({ mode }) {
   if (phase === 'processing') {
     return (
       <main className="page">
-        <LoadingState previewUrl={previewUrl} filename={file?.name} mode={mode} onCancel={cancel} />
+        <LoadingState previewUrl={previewUrl} filename={file?.name} onCancel={cancel} />
       </main>
     )
   }
@@ -77,10 +77,10 @@ export default function UploadPage({ mode }) {
         </div>
         <div className="hero__aside">
           <p className="lede">
-            Reverse-engineer AI-generated images through visual embeddings, semantic retrieval, and structured prompt
-            reconstruction.
+            Upload an AI-generated image and get a structured, copy-ready prompt that describes how it may have been
+            created.
           </p>
-          <p className="mono-sm hero__meta">CLIP EMBEDDINGS · DIFFUSIONDB · MULTIMODAL ANALYSIS</p>
+          <p className="mono-sm hero__meta">SUBJECT · STYLE · MEDIUM · LIGHTING · TONE</p>
         </div>
       </section>
 
