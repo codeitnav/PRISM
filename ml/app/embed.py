@@ -133,3 +133,22 @@ def embed_texts(texts: list[str]) -> np.ndarray:
             _save_cached(TEXT_CACHE_DIR, keys[i], vecs[pos])
 
     return np.stack(results)
+
+
+_clip_tokenizer = None
+
+
+def embed_clip_texts(texts: list[str]) -> np.ndarray:
+    """Embed strings with CLIP's text tower. Returns (N, 512), L2-normalized.
+
+    Shares a space with embed_images (unlike embed_texts, which uses MiniLM).
+    Inputs beyond CLIP's 77-token window are truncated.
+    """
+    global _clip_tokenizer
+    model, _ = _get_clip()
+    if _clip_tokenizer is None:
+        _clip_tokenizer = open_clip.get_tokenizer(CLIP_MODEL_NAME)
+    tokens = _clip_tokenizer(texts).to(DEVICE)
+    with torch.no_grad():
+        vecs = model.encode_text(tokens).cpu().numpy()
+    return _normalize(vecs)

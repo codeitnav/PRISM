@@ -76,3 +76,18 @@ def retrieve_candidates(query_vec: np.ndarray, top_k: int = 10) -> list[dict]:
             }
         )
     return candidates
+
+
+def candidate_similarity_matrix(candidate_ids: list[str]) -> np.ndarray | None:
+    """(N, N) cosine matrix between candidates' stored embeddings.
+
+    Reads vectors from the flat FAISS index rather than re-embedding images.
+    Returns None if any id is missing from the index.
+    """
+    index, id_map = _get_index()
+    by_dataset_id = {dataset_id: int(faiss_id) for faiss_id, dataset_id in id_map.items()}
+    try:
+        vecs = np.stack([index.reconstruct(by_dataset_id[i]) for i in candidate_ids])
+    except (KeyError, RuntimeError):
+        return None
+    return vecs @ vecs.T

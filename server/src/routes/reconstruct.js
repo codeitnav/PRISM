@@ -99,6 +99,19 @@ router.post('/api/reconstruct', upload.single('image'), async (req, res) => {
     const candidates = await mlRes.json()
     const retrievalMs = Date.now() - t0
 
+    // Built before the slow model calls: it needs only the candidates, and the
+    // ml service handles requests one at a time while inference is running.
+    const graphResult = await callMlServiceOrNull(
+      '/internal/graph',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(candidates),
+      },
+      requestId,
+      'graph',
+    )
+
     let status = 'completed'
     let structuredFields = candidates[0]?.structured_fields ?? null
     let captioningMs = null
@@ -139,6 +152,24 @@ router.post('/api/reconstruct', upload.single('image'), async (req, res) => {
       status = 'degraded'
     }
 
+    // Degraded results use placeholder fields and are not scored.
+    let confidence = null
+    if (status === 'completed' && structuredFields) {
+      const confForm = new FormData()
+      confForm.append('image', new Blob([fileBuffer], { type: req.file.mimetype }), req.file.originalname || 'upload')
+      confForm.append('structured_fields', JSON.stringify(structuredFields))
+      confForm.append('candidates', JSON.stringify(candidates))
+      const confResult = await callMlServiceOrNull(
+        '/internal/confidence',
+        { method: 'POST', body: confForm },
+        requestId,
+        'confidence',
+      )
+      if (confResult) {
+        confidence = confResult.data
+      }
+    }
+
     const doc = await Reconstruction.create({
       modality: 'image',
       status,
@@ -150,9 +181,9 @@ router.post('/api/reconstruct', upload.single('image'), async (req, res) => {
       },
       structured_fields: structuredFields,
       candidates,
-      confidence: null,
+      confidence,
       baselines: {},
-      graph: null,
+      graph: graphResult ? graphResult.data : null,
       timings: {
         // /internal/retrieve doesn't currently expose an embedding-only
         // split, so embedding_ms is reported as 0 rather than a fabricated
