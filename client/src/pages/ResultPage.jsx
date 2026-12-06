@@ -76,7 +76,7 @@ export default function ResultPage({ id, mode }) {
   if (status === 'error') {
     const missing = error.kind === 'not_found'
     return (
-      <main className="page page--narrow">
+      <main className="page">
         <StatusBanner
           variant="error"
           action={
@@ -105,11 +105,11 @@ export default function ResultPage({ id, mode }) {
   const label = modeLabel(mode)
 
   return (
-    <main className="page page--wide">
+    <main className="page">
       <header className="result-head">
         <div>
-          <span className="label eyebrow">PRISM / RECONSTRUCTION RESULT</span>
-          <h1 className="result-head__title">{failed ? 'Reconstruction failed' : degraded ? 'Partial analysis' : 'Image analysis complete'}</h1>
+          <span className="label eyebrow">PRISM / ANALYSIS REPORT</span>
+          <h1 className="result-head__title">{failed ? 'Analysis failed.' : degraded ? 'Your image, partly decoded.' : 'Your image, decoded.'}</h1>
           <dl className="meta">
             <div className="meta__item meta__item--id">
               <dt className="label">ID</dt>
@@ -120,7 +120,7 @@ export default function ResultPage({ id, mode }) {
             {label && (
               <div className="meta__item">
                 <dt className="label">MODE</dt>
-                <dd className="mono-sm">{label}</dd>
+                <dd className="mono-sm">{label.replace(' MODE', '')}</dd>
               </div>
             )}
             {Number.isFinite(data.timings?.total_ms) && (
@@ -163,12 +163,10 @@ export default function ResultPage({ id, mode }) {
           {!degraded && confidence && <ConfidenceMeter confidence={confidence} />}
           {degraded && top && (
             <section className="card rise-in">
-              <header className="card__head">
-                <h2>Closest retrieved prompt</h2>
-                <p className="muted">
-                  Nearest matches are available, but full model analysis could not be completed for this image.
-                </p>
-              </header>
+              <h2 className="label">CLOSEST RETRIEVED PROMPT</h2>
+              <p className="muted degraded-note">
+                Nearest matches are available, but full model analysis could not be completed for this image.
+              </p>
               <p className="prompt-card__subject">{top.prompt}</p>
               <span className="mono-sm">SIMILARITY {pct(top.similarity)}</span>
             </section>
@@ -182,6 +180,7 @@ export default function ResultPage({ id, mode }) {
           <div className="explore__panel">
             <header className="section-head">
               <div>
+                <span className="label">02 / CANDIDATES</span>
                 <h2 id="explore-heading">Similar prompts</h2>
                 <p className="muted">Explore the closest prompt matches retrieved from the DiffusionDB dataset.</p>
               </div>
@@ -194,6 +193,7 @@ export default function ResultPage({ id, mode }) {
             <div className="explore__panel">
               <header className="section-head">
                 <div>
+                  <span className="label">03 / SIMILARITY MAP</span>
                   <h2>Prompt similarity map</h2>
                   <p className="muted">Explore relationships between the retrieved prompt candidates.</p>
                 </div>

@@ -14,7 +14,7 @@ export default function Navbar({ mode, online }) {
           <Logo />
           <span className="brand__text">
             <span className="brand__name">PRISM</span>
-            <span className="label brand__sub">PROMPT RECONSTRUCTION LAB</span>
+            <span className="label brand__sub">VISUAL INTELLIGENCE LAB</span>
           </span>
         </Link>
         <nav className="navbar__links" aria-label="Primary">
@@ -22,7 +22,7 @@ export default function Navbar({ mode, online }) {
             Reconstruct
           </Link>
           <a className="navbar__link navbar__link--secondary" href={REPO} target="_blank" rel="noreferrer">
-            About PRISM
+            About
           </a>
           <a
             className="navbar__link navbar__link--secondary"

@@ -24,16 +24,13 @@ export default function LoadingState({ previewUrl, filename, mode, onCancel }) {
     <section className="processing fade-in" aria-live="polite">
       <figure className="processing__image">
         <img src={previewUrl} alt={filename || 'Uploaded image'} />
+        <figcaption className="mono-sm">{filename}</figcaption>
       </figure>
       <div className="processing__body">
         <span className="label">PRISM ENGINE · PROCESSING</span>
-        <div className="processing__head">
-          <span className="spinner" aria-hidden="true" />
-          <h2>Reconstructing your prompt</h2>
-        </div>
-        <p className="lede">
-          Retrieving visual neighbours, generating captions, and analysing image characteristics...
-        </p>
+        <h2 className="processing__title">Reading between the pixels.</h2>
+        <p className="lede">PRISM is analysing visual features and retrieving semantically related prompts.</p>
+        <div className="indeterminate" role="progressbar" aria-label="Processing" />
         <ol className="stages">
           {STAGES.map((s, i) => (
             <li key={s}>

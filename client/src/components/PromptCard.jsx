@@ -32,14 +32,12 @@ export default function PromptCard({ fields }) {
 
   return (
     <section className="card prompt-card rise-in" aria-labelledby="prompt-heading">
-      <header className="card__head">
-        <h2 id="prompt-heading">Reconstructed prompt</h2>
-        <p className="muted">A structured interpretation of the visual content.</p>
-      </header>
-
+      <h2 id="prompt-heading" className="label">
+        RECONSTRUCTED PROMPT
+      </h2>
       <p className="prompt-card__subject">{fields.subject}</p>
 
-      {present.length > 0 && (
+      {(present.length > 0 || modifiers.length > 0) && (
         <dl className="fields">
           {present.map(([key, label]) => (
             <div key={key} className="fields__row">
@@ -47,20 +45,21 @@ export default function PromptCard({ fields }) {
               <dd>{fields[key]}</dd>
             </div>
           ))}
+          {modifiers.length > 0 && (
+            <div className="fields__row">
+              <dt className="label">MODIFIERS</dt>
+              <dd>
+                <ul className="tags">
+                  {modifiers.map((m, i) => (
+                    <li key={`${m}-${i}`} className="tag">
+                      {m}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )}
         </dl>
-      )}
-
-      {modifiers.length > 0 && (
-        <div className="fields__row">
-          <span className="label">MODIFIERS</span>
-          <ul className="tags">
-            {modifiers.map((m, i) => (
-              <li key={`${m}-${i}`} className="tag">
-                {m}
-              </li>
-            ))}
-          </ul>
-        </div>
       )}
 
       {negatives.length > 0 && (
@@ -70,7 +69,7 @@ export default function PromptCard({ fields }) {
         </div>
       )}
 
-      <button type="button" className={`btn btn--primary prompt-card__copy ${copied ? 'is-done' : ''}`} onClick={copy}>
+      <button type="button" className={`btn btn--primary btn--lg prompt-card__copy ${copied ? 'is-done' : ''}`} onClick={copy}>
         {copied ? <CheckIcon /> : <CopyIcon />}
         <span aria-live="polite">{copied ? 'Copied!' : 'Copy reconstructed prompt'}</span>
       </button>

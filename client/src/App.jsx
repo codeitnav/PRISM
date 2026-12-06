@@ -15,7 +15,7 @@ export default function App() {
   else if (path === '/') page = <UploadPage mode={mode} />
   else
     page = (
-      <main className="page page--narrow">
+      <main className="page">
         <h1>Page not found</h1>
         <Link to="/" className="btn btn--primary state-cta">
           Back to upload

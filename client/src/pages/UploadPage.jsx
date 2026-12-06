@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { reconstruct } from '../api.js'
+import { ArrowIcon } from '../components/Icons.jsx'
 import ImageUploader from '../components/ImageUploader.jsx'
 import LoadingState from '../components/LoadingState.jsx'
 import StatusBanner from '../components/StatusBanner.jsx'
-import WorkflowDiagram from '../components/WorkflowDiagram.jsx'
+import PipelinePanel from '../components/PipelinePanel.jsx'
+import Showcase from '../components/Showcase.jsx'
 import { navigate } from '../router.js'
 
 export default function UploadPage({ mode }) {
@@ -54,7 +56,7 @@ export default function UploadPage({ mode }) {
 
   if (phase === 'processing') {
     return (
-      <main className="page page--narrow">
+      <main className="page">
         <LoadingState previewUrl={previewUrl} filename={file?.name} mode={mode} onCancel={cancel} />
       </main>
     )
@@ -63,27 +65,27 @@ export default function UploadPage({ mode }) {
   const retryable = error && error.kind !== 'validation'
 
   return (
-    <main className="page page--narrow">
-      <section className="intro">
-        <span className="label eyebrow">VISUAL INTELLIGENCE / 001</span>
-        <h1>Discover the prompt behind the image.</h1>
-        <p className="lede">
-          Upload an AI-generated image. PRISM analyses its visual features, retrieves similar generation prompts, and
-          reconstructs a structured description of how it may have been created.
-        </p>
+    <main className="page">
+      <section className="hero">
+        <div className="hero__title">
+          <span className="label eyebrow">VISUAL INTELLIGENCE / IMAGE ANALYSIS</span>
+          <h1>
+            Every image has a story.
+            <br />
+            Find the prompt behind it.
+          </h1>
+        </div>
+        <div className="hero__aside">
+          <p className="lede">
+            Reverse-engineer AI-generated images through visual embeddings, semantic retrieval, and structured prompt
+            reconstruction.
+          </p>
+          <p className="mono-sm hero__meta">CLIP EMBEDDINGS · DIFFUSIONDB · MULTIMODAL ANALYSIS</p>
+        </div>
       </section>
 
       <section className="workspace">
         <div className="workspace__main">
-          <div className="tabs" role="tablist" aria-label="Input type">
-            <button type="button" role="tab" aria-selected="true" className="tab is-active">
-              Image
-            </button>
-            <button type="button" role="tab" aria-selected="false" className="tab" disabled>
-              Text <span className="label tab__soon">COMING SOON</span>
-            </button>
-          </div>
-
           <ImageUploader file={file} previewUrl={previewUrl} onSelect={select} onClear={clear} />
 
           {error && (
@@ -101,14 +103,22 @@ export default function UploadPage({ mode }) {
             </StatusBanner>
           )}
 
-          <button type="button" className="btn btn--primary btn--lg btn--block" disabled={!file} onClick={submit}>
-            Reconstruct Prompt
-          </button>
+          <div className="actions">
+            <span className="chip">
+              <span className="dot is-on" />
+              <span className="label">IMAGE MODE</span>
+            </span>
+            <button type="button" className="btn btn--primary btn--lg" disabled={!file} onClick={submit}>
+              Reconstruct prompt <ArrowIcon />
+            </button>
+          </div>
 
-          <p className="notice">Image analysis is currently supported. Text-based reconstruction is coming soon.</p>
+          <p className="notice">Image analysis available · Text reconstruction coming soon</p>
         </div>
-        <WorkflowDiagram />
+        <PipelinePanel />
       </section>
+
+      <Showcase />
     </main>
   )
 }
