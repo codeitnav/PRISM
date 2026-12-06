@@ -37,6 +37,7 @@ services:
       # for git, unlike /data) so every teammate gets it via `git pull`
       # rather than needing to retrain or copy it into /data by hand.
       DECOMPOSER_ADAPTER: /app/models/decomposer-lora
+      DECOMPOSER_MODE: ${DECOMPOSER_MODE:-fast}  # set to 'lora' on a GPU machine
     ports:
       - "8000:8000"
     volumes:

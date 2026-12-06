@@ -29,12 +29,12 @@ const upload = multer({
   limits: { fileSize: 20 * 1024 * 1024 }, // 20MB
 })
 
-// 120s, not 60s: on CPU-only hardware, captioning and decomposition are each
+// Default 600s (override with ML_TIMEOUT_MS): the Qwen2.5-VL decomposer in bf16 on CPU-only hardware, captioning and decomposition are each
 // real inference calls, and measured latency varies a lot under contention
 // from the other services sharing this machine's cores (retrieval is
 // sub-second; captioning and decomposition were each individually observed
 // anywhere from ~15s to ~30s+ depending on load).
-const ML_TIMEOUT_MS = 120_000
+const ML_TIMEOUT_MS = Number(process.env.ML_TIMEOUT_MS) || 600_000
 
 function errorPayload(error, message) {
   return { error, message, details: null }
@@ -202,7 +202,7 @@ router.post('/api/reconstruct', upload.single('image'), async (req, res) => {
   } catch (err) {
     console.error(`[${requestId}] reconstruct failed:`, err.message)
     if (err.name === 'AbortError') {
-      return res.status(504).json(errorPayload('ml_service_unavailable', 'ML service did not respond within 60s'))
+      return res.status(504).json(errorPayload('ml_service_unavailable', `ML service did not respond within ${ML_TIMEOUT_MS / 1000}s`))
     }
     return res.status(502).json(errorPayload('ml_service_unavailable', err.message))
   } finally {
